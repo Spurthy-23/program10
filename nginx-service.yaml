@@ -1,27 +1,19 @@
 
-# PROGRAM 10: Kubernetes Dashboard and CLI for Cluster Monitoring
-
-# STEP 1: Start Minikube with 2 CPUs and 4 GB RAM
 minikube start --cpus=2 --memory=4096
-
-# STEP 2: Check Minikube status
 minikube status
 
-# STEP 3: Check Kubernetes nodes
 kubectl get nodes
 
-# STEP 4: Create Program 10 directory
 mkdir -p ~/program10
 cd ~/program10
 
-# STEP 5: Generate Deployment YAML file
 kubectl create deployment nginx-deployment \
 --image=nginx:latest \
 --replicas=2 \
 --port=80 \
 --dry-run=client -o yaml > nginx-deployment.yaml
 
-# STEP 6: Generate Service YAML file
+
 kubectl expose deployment nginx-deployment \
 --type=NodePort \
 --port=80 \
@@ -29,47 +21,36 @@ kubectl expose deployment nginx-deployment \
 --name=nginx-service \
 --dry-run=client -o yaml > nginx-service.yaml
 
-# STEP 7: Display generated YAML files
+
 cat nginx-deployment.yaml
 cat nginx-service.yaml
 
-# STEP 8: Apply Deployment and Service
+
 kubectl apply -f nginx-deployment.yaml
 kubectl apply -f nginx-service.yaml
 
-# STEP 9: Verify Deployment
 kubectl get deployments
 
-# STEP 10: Verify Pods
 kubectl get pods
 
-# STEP 11: Verify Services
 kubectl get services
 
-# STEP 12: Display all resources
 kubectl get all
 
-# STEP 13: Describe Deployment and Service
 kubectl describe deployment nginx-deployment
 kubectl describe service nginx-service
 
-# STEP 14: Monitor CPU and memory usage
 kubectl top nodes
 kubectl top pods
 
-# STEP 15: Access Nginx application
 minikube service nginx-service
 
-# STEP 16: Open Dashboard in another terminal
 minikube dashboard
 
-# STEP 17: View Pod logs
 kubectl get pods
 kubectl logs <pod-name>
 
-# STEP 18: Cleanup
 kubectl delete -f nginx-service.yaml
 kubectl delete -f nginx-deployment.yaml
 
-# STEP 19: Stop Minikube
 minikube stop
